@@ -62,8 +62,8 @@ jobs:
         run: |
           qtpip download PySide6 --android --arch aarch64
           find . -type f \( \
-            -name 'PySide6*android_aarch64.whl' -o \
-            -name 'shiboken6*android_aarch64.whl' \
+            -iname 'pyside6*android_aarch64.whl' -o \
+            -iname 'shiboken6*android_aarch64.whl' \
           \) -print
 
       - name: Prepare Android source
@@ -76,8 +76,8 @@ jobs:
       - name: Build APK
         working-directory: android-build
         run: |
-          PYSIDE_WHEEL=$(find .. -type f -name 'PySide6*android_aarch64.whl' | head -n 1)
-          SHIBOKEN_WHEEL=$(find .. -type f -name 'shiboken6*android_aarch64.whl' | head -n 1)
+          PYSIDE_WHEEL=$(find .. -type f -iname 'pyside6*android_aarch64.whl' | head -n 1)
+          SHIBOKEN_WHEEL=$(find .. -type f -iname 'shiboken6*android_aarch64.whl' | head -n 1)
 
           if [ -z "$PYSIDE_WHEEL" ] || [ -z "$SHIBOKEN_WHEEL" ]; then
             echo "Android wheels not found"
