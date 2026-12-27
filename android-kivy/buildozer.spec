@@ -4,10 +4,10 @@ title = MAYA AI
 package.name = maya
 package.domain = org.maya
 source.dir = .
-source.include_exts = py,gif,png,jpg,kv,atlas
+source.include_exts = py,png,kv,atlas
 version = 1.0.0
 
-requirements = python3,kivy,pillow
+requirements = python3,kivy
 
 orientation = portrait
 fullscreen = 1
